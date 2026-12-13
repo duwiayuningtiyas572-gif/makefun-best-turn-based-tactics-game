@@ -1,0 +1,116 @@
+/* Emberfall Tactics — dark ember theme. High contrast, big readable text,
+   layout sized for a 1280x800 desktop window. No external fonts. */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #120d0a;
+  color: #f5ede3;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  min-width: 1180px;
+}
+h1 { font-size: 26px; margin: 0; letter-spacing: 2px; color: #ffb347; }
+h2 { font-size: 14px; margin: 14px 0 6px; letter-spacing: 1px; text-transform: uppercase; color: #ffb347; }
+h3 { font-size: 15px; margin: 0 0 4px; }
+p { margin: 6px 0; line-height: 1.45; }
+.muted { color: #b8a894; }
+.subtitle { margin: 0; color: #b8a894; font-size: 13px; }
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 16px; background: #1a1210; border-bottom: 2px solid #3d2b22;
+}
+.brand { display: flex; gap: 12px; align-items: center; }
+.brand-mark { font-size: 34px; }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.round-label { font-weight: 700; color: #ffd166; margin-right: 6px; font-size: 13px; max-width: 300px; text-align: right; }
+
+.btn {
+  background: #2b2019; color: #f5ede3; border: 1px solid #5a4636;
+  border-radius: 6px; padding: 8px 12px; font-size: 13px; font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: #3d2b22; }
+.btn.primary { background: #c2410c; border-color: #ea580c; color: #fff; }
+.btn.primary:hover { background: #ea580c; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+
+.layout {
+  display: grid; grid-template-columns: 240px 800px 240px;
+  gap: 12px; padding: 12px 16px; justify-content: center;
+}
+.panel {
+  background: #1a1210; border: 1px solid #3d2b22; border-radius: 8px;
+  padding: 10px 12px; height: fit-content;
+}
+.board-wrap { width: 800px; }
+#board {
+  display: block; width: 768px; height: 576px; margin: 0 auto;
+  border: 2px solid #5a4636; border-radius: 6px; background: #241a15;
+  cursor: crosshair;
+}
+.damage-preview {
+  margin: 8px auto 0; width: 768px; min-height: 44px;
+  background: #1a1210; border: 1px solid #3d2b22; border-radius: 6px;
+  padding: 8px 12px; font-size: 14px;
+}
+.damage-preview.hot { border-color: #ef4444; background: #2a1210; }
+.controls-hint { text-align: center; font-size: 12px; }
+
+.turn-order { display: flex; flex-direction: column; gap: 4px; }
+.turn-chip {
+  padding: 5px 8px; border-radius: 5px; font-size: 13px; font-weight: 600;
+  background: #241a15; border: 1px solid #3d2b22;
+}
+.turn-chip.ally { border-left: 4px solid #ffb347; }
+.turn-chip.foe { border-left: 4px solid #e5484d; color: #fca5a5; }
+.turn-chip.current { background: #3d2b22; outline: 2px solid #ffd166; }
+
+.unit-card { background: #241a15; border: 1px solid #3d2b22; border-radius: 6px; padding: 8px 10px; }
+.ability-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ability-btn { background: #4c1d95; border-color: #a855f7; }
+.ability-btn:hover { background: #6b21a8; }
+.counts { font-weight: 700; color: #ffd166; }
+
+.battle-log {
+  height: 300px; overflow-y: auto; background: #0f0a08;
+  border: 1px solid #3d2b22; border-radius: 6px; padding: 8px;
+  font-size: 12.5px; line-height: 1.5;
+}
+.battle-log div { margin-bottom: 4px; border-bottom: 1px solid #241a15; padding-bottom: 3px; }
+
+.mission-list { display: flex; flex-direction: column; gap: 6px; }
+.mission-btn {
+  background: #2b2019; color: #f5ede3; border: 1px solid #5a4636;
+  border-radius: 6px; padding: 8px; font-size: 13px; font-weight: 600;
+  cursor: pointer; text-align: left;
+}
+.mission-btn:hover { background: #3d2b22; }
+
+.legend .sw {
+  display: inline-block; width: 12px; height: 12px; border-radius: 2px;
+  vertical-align: -1px; margin: 0 2px;
+}
+.move-sw { background: rgba(56, 189, 248, 0.6); }
+.attack-sw { background: rgba(239, 68, 68, 0.6); }
+.ability-sw { background: rgba(168, 85, 247, 0.6); }
+
+.overlay {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+  display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+.overlay.hidden, .hidden { display: none; }
+.overlay-card {
+  background: #1a1210; border: 2px solid #5a4636; border-radius: 10px;
+  padding: 24px 28px; max-width: 520px; text-align: center;
+}
+.overlay-card.wide { max-width: 640px; text-align: left; max-height: 84vh; overflow-y: auto; }
+.overlay-card h2 { font-size: 30px; margin-top: 0; }
+.overlay-actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
+#help-body h3 { color: #ffb347; margin-top: 14px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap;
+}

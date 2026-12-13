@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBERFALL TACTICS</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">🔥</span>
+    <div>
+      <h1>EMBERFALL TACTICS</h1>
+      <p class="subtitle">Emberwardens vs. the Cinderfiends</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="round-label" class="round-label">Round 1</span>
+    <button id="help-btn" class="btn">❓ How to Play [H]</button>
+    <button id="mute-btn" class="btn">🔊 Sound: On</button>
+    <button id="restart-btn" class="btn">↻ Restart [R]</button>
+    <button id="end-turn-btn" class="btn primary">End Turn [Space]</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel left">
+    <h2>Turn Order</h2>
+    <div id="turn-order" class="turn-order"></div>
+    <h2>Selected Unit</h2>
+    <div id="unit-card" class="unit-card"></div>
+    <h2>Ability</h2>
+    <div id="ability-bar" class="ability-bar"></div>
+    <p id="force-counts" class="counts"></p>
+    <p class="muted legend">
+      <b>Legend:</b><br>
+      <span class="sw move-sw"></span> can move &nbsp;
+      <span class="sw attack-sw"></span> can attack &nbsp;
+      <span class="sw ability-sw"></span> ability<br>
+      ▲ high ground +25% dmg · 🌲 forest cover · 🌋 lava hurts · 💧 water blocks
+    </p>
+  </aside>
+
+  <section class="board-wrap">
+    <canvas id="board" width="768" height="576"></canvas>
+    <div id="damage-preview" class="damage-preview">
+      <span class="muted">Hover an enemy in range to see the damage preview.</span>
+    </div>
+    <p class="controls-hint muted">Mouse: click a Warden, then a blue tile to move or a red tile to attack. Keyboard: WASD/arrows move the cursor, Enter confirms, Q ability, Tab next Warden, Space end turn.</p>
+  </section>
+
+  <aside class="panel right">
+    <h2>Battle Log</h2>
+    <div id="battle-log" class="battle-log"></div>
+    <h2>Missions</h2>
+    <div class="mission-list">
+      <button class="mission-btn" data-mission="1">1 · The Ashen Ford</button>
+      <button class="mission-btn" data-mission="2">2 · Emberwood Ambush</button>
+      <button class="mission-btn" data-mission="3">3 · The Cinder Throne</button>
+    </div>
+    <p class="muted">Win a mission to unlock the next. Rout every fiend; if all Wardens fall, the mission is lost.</p>
+  </aside>
+</main>
+
+<div id="end-overlay" class="overlay hidden" data-result="">
+  <div class="overlay-card">
+    <h2 id="end-title">VICTORY</h2>
+    <p id="end-text"></p>
+    <div class="overlay-actions">
+      <button id="next-mission-btn" class="btn primary">Next Mission →</button>
+      <button id="restart-btn-2" class="btn">↻ Play Again</button>
+    </div>
+  </div>
+</div>
+
+<div id="help-modal" class="overlay hidden">
+  <div class="overlay-card wide">
+    <div id="help-body"></div>
+    <div class="overlay-actions">
+      <button id="help-close" class="btn primary">Close [H]</button>
+    </div>
+  </div>
+</div>
+
+<p id="game-result" class="sr-only"></p>
+
+<script type="module" src="src/main.js"></script>
+<script>
+  // Mission switcher (plain script, no module needed).
+  document.querySelectorAll('.mission-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = new URL(location.href);
+      url.searchParams.set('mission', btn.dataset.mission);
+      url.searchParams.delete('shot');
+      location.href = url.toString();
+    });
+  });
+</script>
+</body>
+</html>
